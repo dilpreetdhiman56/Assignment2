@@ -3,18 +3,20 @@ import { employeeService } from "../services/employeeService";
 
 export const employeeController = {
   create: (req: Request, res: Response) => {
-    const { Name, Position, Department, Email, Phone, BranchId } = req.body;
-    if (!Name || !Position || !Department || !Email || !Phone || !BranchId) {
+    const { name, position, department, email, phone, branchId } = req.body;
+    if (!name || !position || !department || !email || !phone || !branchId) {
       return res.status(400).json({ error: "Missing required fields" });
     }
+
     const employee = employeeService.create({
-      Name,
-      Position,
-      Department,
-      Email,
-      Phone,
-      BranchId,
+      name,
+      position,
+      department,
+      email,
+      phone,
+      branchId,
     });
+
     res.status(201).json(employee);
   },
 

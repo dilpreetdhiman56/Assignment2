@@ -1,5 +1,7 @@
 import express from "express";
 import morgan from "morgan";
+import employeeRoutes from "./api/v1/routes/employeeRoutes";
+
 const app = express();
 
 // Middleware
@@ -18,5 +20,7 @@ app.get("/health", (req, res) => {
         status: 200,
         text: "Server is healthy"});
 });
+
+app.use("/api/v1/employees", employeeRoutes);
 
 export default app;

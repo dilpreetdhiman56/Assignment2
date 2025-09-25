@@ -1,76 +1,76 @@
 export interface Employee {
-  ID: number;
-  Name: string;
-  Position: string;
-  Department: string;
-  Email: string;
-  Phone: string;
-  BranchId: number;
+  id: number;
+  name: string;
+  position: string;
+  department: string;
+  email: string;
+  phone: string;
+  branchId: number;
 }
 
 export const employees: Employee[] =
 [
   {
-    ID: 1,
-    Name: "Alice Johnson",
-    Position: "Branch Manager",
-    Department: "Management",
-    Email: "alice.johnson@pixell-river.com",
-    Phone: "604-555-0148",
-    BranchId: 1
+    id: 1,
+    name: "Alice Johnson",
+    position: "Branch Manager",
+    department: "Management",
+    email: "alice.johnson@pixell-river.com",
+    phone: "604-555-0148",
+    branchId: 1
   },
   {
-    ID: 2,
-    Name: "Amandeep Singh",
-    Position: "Customer Service Representative",
-    Department: "Customer Service",
-    Email: "amandeep.singh@pixell-river.com",
-    Phone: "780-555-0172",
-    BranchId: 2
+    id: 2,
+    name: "Amandeep Singh",
+    position: "Customer Service Representative",
+    department: "Customer Service",
+    email: "amandeep.singh@pixell-river.com",
+    phone: "780-555-0172",
+    branchId: 2
   },
   {
-    ID: 3,
-    Name: "Maria Garcia",
-    Position: "Loan Officer",
-    Department: "Loans",
-    Email: "maria.garcia@pixell-river.com",
-    Phone: "204-555-0193",
-    BranchId: 3
+    id: 3,
+    name: "Maria Garcia",
+    position: "Loan Officer",
+    department: "Loans",
+    email: "maria.garcia@pixell-river.com",
+    phone: "204-555-0193",
+    branchId: 3
   },
   {
-    ID: 4,
-    Name: "James Wilson",
-    Position: "IT Support Specialist",
-    Department: "IT",
-    Email: "james.wilson@pixell-river.com",
-    Phone: "604-555-0134",
-    BranchId: 1
+    id: 4,
+    name: "James Wilson",
+    position: "IT Support Specialist",
+    department: "IT",
+    email: "james.wilson@pixell-river.com",
+    phone: "604-555-0134",
+    branchId: 1
   },
   {
-    ID: 5,
-    Name: "Linda Martinez",
-    Position: "Financial Advisor",
-    Department: "Advisory",
-    Email: "linda.martinez@pixell-river.com",
-    Phone: "780-555-0165",
-    BranchId: 2
+    id: 5,
+    name: "Linda Martinez",
+    position: "Financial Advisor",
+    department: "Advisory",
+    email: "linda.martinez@pixell-river.com",
+    phone: "780-555-0165",
+    branchId: 2
   },
   {
-    ID: 6,
-    Name: "Michael Brown",
-    Position: "Teller",
-    Department: "Operations",
-    Email: "michael.brown@pixell-river.com",
-    Phone: "204-555-0187",
-    BranchId: 3
+    id: 6,
+    name: "Michael Brown",
+    position: "Teller",
+    department: "Operations",
+    email: "michael.brown@pixell-river.com",
+    phone: "204-555-0187",
+    branchId: 3
   },
   {
-    ID: 7,
-    Name: "Patricia Taylor",
-    Position: "Operations Manager",
-    Department: "Operations",
-    Email: "patricia.taylor@pixell-river.com",
-    Phone: "204-555-0480",
-    BranchId: 5
+    id: 7,
+    name: "Patricia Taylor",
+    position: "Operations Manager",
+    department: "Operations",
+    email: "patricia.taylor@pixell-river.com",
+    phone: "204-555-0480",
+    branchId: 5
   }
 ]

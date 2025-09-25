@@ -4,8 +4,8 @@ let employees: Employee[] = [];
 let currentId = 1;
 
 export const employeeService = {
-  create: (data: Omit<Employee, "ID">): Employee => {
-    const newEmployee: Employee = { ID: currentId++, ...data };
+  create: (data: Omit<Employee, "id">): Employee => {
+    const newEmployee: Employee = { id: currentId++, ...data };
     employees.push(newEmployee);
     return newEmployee;
   },
@@ -13,17 +13,17 @@ export const employeeService = {
   getAll: (): Employee[] => employees,
 
   getById: (id: number): Employee | undefined =>
-    employees.find((e) => e.ID === id),
+    employees.find((e) => e.id === id),
 
   update: (id: number, data: Partial<Employee>): Employee | null => {
-    const employee = employees.find((e) => e.ID === id);
+    const employee = employees.find((e) => e.id === id);
     if (!employee) return null;
     Object.assign(employee, data);
     return employee;
   },
 
   delete: (id: number): boolean => {
-    const index = employees.findIndex((e) => e.ID === id);
+    const index = employees.findIndex((e) => e.id === id);
     if (index === -1) return false;
     employees.splice(index, 1);
     return true;
