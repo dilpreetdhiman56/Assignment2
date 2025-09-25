@@ -1,0 +1,36 @@
+import { Branch } from "../../../data/branches";
+
+let branches: Branch[] = [];
+let currentId = 1;
+
+export const branchService = {
+  create: (data: Omit<Branch, "id">): Branch => {
+    const newBranch: Branch = { id: currentId++, ...data };
+    branches.push(newBranch);
+    return newBranch;
+  },
+
+  getAll: (): Branch[] => branches,
+
+  getById: (id: number): Branch | undefined =>
+    branches.find((b) => b.id === id),
+
+  update: (id: number, data: Partial<Branch>): Branch | null => {
+    const branch = branches.find((b) => b.id === id);
+    if (!branch) return null;
+    Object.assign(branch, data);
+    return branch;
+  },
+
+  delete: (id: number): boolean => {
+    const index = branches.findIndex((b) => b.id === id);
+    if (index === -1) return false;
+    branches.splice(index, 1);
+    return true;
+  },
+
+  reset: () => {
+    branches = [];
+    currentId = 1;
+  },
+};
