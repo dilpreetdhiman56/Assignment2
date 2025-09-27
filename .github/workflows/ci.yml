@@ -3,12 +3,10 @@ name: Node.js CI
 on:
     # trigger on pushes to main branch
     push:
-        branches: [main]
-        branches: [development]
+        branches: development
     # trigger on opening of a pull request to a main branch without merge conflicts
     pull_request:
-        branches: [main]
-        branches: [development]
+        branches: development
 jobs:
     # define build job running on latest Ubuntu version
     build:
@@ -21,7 +19,7 @@ jobs:
             - name: Use Node.js
               uses: actions/setup-node@v2
               with:
-                  node-version: "14"
+                  node-version: "22"
             # install project dependencies
             - run: npm install
             # run npm test script
