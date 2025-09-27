@@ -3,7 +3,7 @@ import app from "../src/app";
 import { employeeService } from "../src/api/v1/services/employeeService";
 
 beforeEach(() => {
-  employeeService.reset(); // reset data before each test
+  employeeService.reset();
 });
 
 describe("Employee API", () => {
@@ -137,7 +137,7 @@ describe("Employee API", () => {
 
   it("should return 400 if branchId param is missing", async () => {
     const res = await request(app).get("/api/v1/employees/branch/");
-    expect(res.status).toBe(400); // fixed ✅
+    expect(res.status).toBe(400);
   });
 
   // GET EMPLOYEES BY DEPARTMENT
@@ -167,6 +167,6 @@ describe("Employee API", () => {
 
   it("should return 400 if department param is missing", async () => {
     const res = await request(app).get("/api/v1/employees/department/");
-    expect(res.status).toBe(400); // fixed ✅
+    expect(res.status).toBe(400);
   });
 });
