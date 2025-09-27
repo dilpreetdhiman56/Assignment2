@@ -65,6 +65,4 @@ export const employeeController = {
     const employees = employeeService.getByDepartment(department);
     res.json(employees);
     },
-
-
 };
