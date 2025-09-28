@@ -1,7 +1,9 @@
-import { Branch } from "../../../data/branches";
+import { Branch } from "../models/branchModel";
+import { branches as seedBranches } from "../../../data/branches";
 
-let branches: Branch[] = [];
-let currentId = 1;
+
+let branches: Branch[] = [...seedBranches];
+let currentId = branches.length ? Math.max(...branches.map(b => b.id)) + 1 : 1;
 
 export const branchService = {
   create: (data: Omit<Branch, "id">): Branch => {

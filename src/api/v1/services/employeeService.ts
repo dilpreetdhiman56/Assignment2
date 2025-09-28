@@ -1,7 +1,9 @@
-import { Employee } from "../../../data/employees";
+import { Employee } from "../models/employeeModel";
+import { employees as seedEmployees } from "../../../data/employees";
 
-let employees: Employee[] = [];
-let currentId = 1;
+let employees: Employee[] = [...seedEmployees];
+let currentId = employees.length ? Math.max(...employees.map(e => e.id)) + 1 : 1;
+
 
 export const employeeService = {
   create: (data: Omit<Employee, "id">): Employee => {
