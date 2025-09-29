@@ -5,9 +5,11 @@
             "type": "node",
             "request": "launch",
             "name": "Debug Server",
-            "runtimeArgs": ["-r", "ts-node/register"],
             "program": "${workspaceFolder}/src/server.ts",
-            "console": "integratedTerminal"
+            "runtimeArgs": ["-r", "ts-node/register"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "sourceMaps": true
         },
         {
             "type": "node",

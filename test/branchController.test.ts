@@ -14,7 +14,7 @@ describe("Branch Controller", () => {
   });
 
   it("should return 400 if required fields are missing on create", () => {
-    req.body = {}; // empty body
+    req.body = {};
     branchController.create(req as Request, res as Response);
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ error: "Missing required fields" });
