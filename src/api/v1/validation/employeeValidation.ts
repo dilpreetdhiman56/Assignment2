@@ -49,4 +49,22 @@ export const employeeSchemas = {
       }),
     }),
   },
+  getByBranchId: {
+    params: Joi.object({
+      branchId: Joi.string().required().messages({
+        "any.required": "Branch ID is required",
+        "string.empty": "Branch ID cannot be empty",
+      }),
+    }),
+  },
+
+  getByDepartment: {
+    params: Joi.object({
+      department: Joi.string().required().messages({
+        "any.required": "Department is required",
+        "string.empty": "Department cannot be empty",
+      }),
+    }),
+  },
 };
+
