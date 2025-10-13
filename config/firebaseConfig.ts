@@ -1,7 +1,7 @@
 import { initializeApp, cert, ServiceAccount } from "firebase-admin/app";
 import { getFirestore, Firestore } from "firebase-admin/firestore";
 // Replace with your actual service account file name
-import serviceAccount from "../backendassignment-ebdf5-firebase-adminsdk-fbsvc-682b35c737.json";
+import serviceAccount from "./key.json";
 
 // Initialize the Firebase app with the service account credentials
 initializeApp({

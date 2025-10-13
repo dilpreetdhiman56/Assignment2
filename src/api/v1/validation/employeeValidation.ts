@@ -16,7 +16,17 @@ export const employeeSchemas = {
         "any.required": "Email is required",
         "string.email": "Email must be valid",
       }),
-      branchId: Joi.string().required().messages({
+      phone: Joi.string().pattern(/^[+]?[\d\s\-()]{7,20}$/).required().messages({
+          "any.required": "Phone number is required",
+          "string.empty": "Phone number cannot be empty",
+          "string.pattern.base":
+            "Phone number must be valid (e.g. +1-204-555-1234 or 2045551234)",
+        }),
+      department: Joi.string().min(2).max(50).required().messages({
+        "any.required": "Department is required",
+        "string.empty": "Department cannot be empty",
+      }),
+      branchId: Joi.number().required().messages({
         "any.required": "Branch ID is required",
         "string.empty": "Branch ID cannot be empty",
       }),
@@ -28,13 +38,15 @@ export const employeeSchemas = {
       name: Joi.string().min(3).max(50).optional(),
       position: Joi.string().min(2).max(50).optional(),
       email: Joi.string().email().optional(),
-      branchId: Joi.string().optional(),
+      phone: Joi.string().pattern(/^[0-9\-()\s]{10,15}$/).optional(),
+      department: Joi.string().min(2).max(50).optional(),
+      branchId: Joi.number().optional(),
     }),
   },
 
   getById: {
     params: Joi.object({
-      id: Joi.string().required().messages({
+      id: Joi.number().required().messages({
         "any.required": "Employee ID is required",
         "string.empty": "Employee ID cannot be empty",
       }),
@@ -43,7 +55,7 @@ export const employeeSchemas = {
 
   delete: {
     params: Joi.object({
-      id: Joi.string().required().messages({
+      id: Joi.number().required().messages({
         "any.required": "Employee ID is required",
         "string.empty": "Employee ID cannot be empty",
       }),
@@ -51,7 +63,7 @@ export const employeeSchemas = {
   },
   getByBranchId: {
     params: Joi.object({
-      branchId: Joi.string().required().messages({
+      branchId: Joi.number().required().messages({
         "any.required": "Branch ID is required",
         "string.empty": "Branch ID cannot be empty",
       }),
