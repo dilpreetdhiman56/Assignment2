@@ -6,4 +6,4 @@ export interface Employee {
   email: string;
   phone: string;
   branchId: number;
-}
+ }
