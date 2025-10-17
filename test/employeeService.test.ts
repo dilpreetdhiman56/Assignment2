@@ -19,8 +19,10 @@ describe("Employee API", () => {
     });
 
     expect(res.status).toBe(201);
-    expect(res.body).toHaveProperty("id");
-    expect(res.body.name).toBe("Alice Johnson");
+    expect(res.body.data).toHaveProperty("id");
+    expect(res.body.data.name).toBe("Alice Johnson");
+    expect(res.body.status).toBe("success");
+    expect(res.body.message).toBe("Employee created successfully");
   });
 
   it("should fail to create employee with missing fields", async () => {
@@ -28,6 +30,8 @@ describe("Employee API", () => {
       name: "Bob",
     });
     expect(res.status).toBe(400);
+    expect(typeof res.body.error).toBe("string");
+    expect(res.body.error).toMatch(/missing required fields|validation error/i);
   });
 
   // GET ALL
@@ -42,8 +46,9 @@ describe("Employee API", () => {
     });
     const res = await request(app).get("/api/v1/employees");
     expect(res.status).toBe(200);
-    expect(Array.isArray(res.body)).toBe(true);
-    expect(res.body.length).toBe(1);
+    expect(Array.isArray(res.body.data)).toBe(true);
+    expect(res.body.data.length).toBe(1);
+    expect(res.body.status).toBe("success");
   });
 
   // GET BY ID
@@ -58,12 +63,15 @@ describe("Employee API", () => {
     });
     const res = await request(app).get(`/api/v1/employees/${created.body.id}`);
     expect(res.status).toBe(200);
-    expect(res.body.name).toBe("Alice Johnson");
+    expect(res.body.data.name).toBe("Alice Johnson");
+    expect(res.body.status).toBe("success");
   });
 
   it("should return 400 for invalid ID", async () => {
     const res = await request(app).get("/api/v1/employees/abc");
     expect(res.status).toBe(400);
+    expect(typeof res.body.error).toBe("string");
+    expect(res.body.error).toMatch(/invalid id|validation error|must be a number/i);
   });
 
   // UPDATE
@@ -80,7 +88,8 @@ describe("Employee API", () => {
       .put(`/api/v1/employees/${created.body.id}`)
       .send({ position: "Senior Manager" });
     expect(res.status).toBe(200);
-    expect(res.body.position).toBe("Senior Manager");
+    expect(res.body.data.position).toBe("Senior Manager");
+    expect(res.body.status).toBe("success");
   });
 
   it("should return 404 if updating non-existent employee", async () => {
@@ -102,7 +111,9 @@ describe("Employee API", () => {
     });
     const res = await request(app).delete(`/api/v1/employees/${created.body.id}`);
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ message: "Employee deleted successfully" });
+    expect(res.body.message).toBe("Employee deleted successfully");
+    expect(res.body.data).toBeNull();
+    expect(res.body.status).toBe("success");
   });
 
   it("should return 404 when deleting non-existent employee", async () => {
@@ -131,13 +142,16 @@ describe("Employee API", () => {
 
     const res = await request(app).get("/api/v1/employees/branch/1");
     expect(res.status).toBe(200);
-    expect(res.body.length).toBe(2);
-    expect(res.body[0]).toHaveProperty("branchId", 1);
+    expect(res.body.data.length).toBe(2);
+    expect(res.body.data[0]).toHaveProperty("branchId", 1);
+    expect(res.body.status).toBe("success");
   });
 
   it("should return 400 if branchId param is missing", async () => {
     const res = await request(app).get("/api/v1/employees/branch/");
     expect(res.status).toBe(400);
+    expect(typeof res.body.error).toBe("string");
+    expect(res.body.error).toMatch(/invalid branch id|validation error|must be a number/i);
   });
 
   // GET EMPLOYEES BY DEPARTMENT
@@ -161,12 +175,14 @@ describe("Employee API", () => {
 
     const res = await request(app).get("/api/v1/employees/department/Loans");
     expect(res.status).toBe(200);
-    expect(res.body.length).toBe(2);
-    expect(res.body[0]).toHaveProperty("department", "Loans");
+    expect(res.body.data.length).toBe(2);
+    expect(res.body.data[0]).toHaveProperty("department", "Loans");
   });
 
   it("should return 400 if department param is missing", async () => {
     const res = await request(app).get("/api/v1/employees/department/");
     expect(res.status).toBe(400);
+    expect(typeof res.body.error).toBe("string");
+    expect(res.body.error).toMatch(/department is required|validation error|must be a number/i);
   });
 });

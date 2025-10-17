@@ -14,10 +14,13 @@ describe("Branch Controller", () => {
   });
 
   it("should return 400 if required fields are missing on create", () => {
-    req.body = {};
+    req.body= {};
     branchController.create(req as Request, res as Response);
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ error: "Missing required fields" });
+    expect(res.json).toHaveBeenCalledWith({
+      status: "error",
+      message: "Missing required fields",
+    });
   });
 
   it("should create a branch with valid data", () => {
@@ -34,6 +37,7 @@ describe("Branch Controller", () => {
       expect.objectContaining({
         name: "Downtown Branch",
         address: "123 Main St",
+        phone: "9876543210",
       })
     );
   });

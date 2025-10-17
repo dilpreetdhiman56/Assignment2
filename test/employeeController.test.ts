@@ -6,7 +6,7 @@ describe("Employee Controller", () => {
   let res: Partial<Response>;
 
   beforeEach(() => {
-    req = {};
+    req = {body: {}, params: {} };
     res = {
       status: jest.fn().mockReturnThis(),
       json: jest.fn(),
@@ -17,7 +17,9 @@ describe("Employee Controller", () => {
     req.body = {};
     employeeController.create(req as Request, res as Response);
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ error: "Missing required fields" });
+    expect(res.json).toHaveBeenCalledWith(
+      expect.objectContaining({ error: "Missing required fields" })
+);
   });
 
   it("should create an employee with valid data", () => {
@@ -35,8 +37,13 @@ describe("Employee Controller", () => {
     expect(res.status).toHaveBeenCalledWith(201);
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({
-        name: "Alice",
-        position: "Manager",
+        status: "success",
+        message: expect.any(String),
+        data: expect.objectContaining({
+          name: "Alice",
+          position: "Manager",
+        
+        }),
       })
     );
   });
