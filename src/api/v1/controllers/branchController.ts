@@ -21,17 +21,24 @@ export const branchController = {
     }
   },
 
-  getAll: (_req: Request, res: Response) => {
-    try {
-      const branches = branchService.getAll();
+getAll: (_req: Request, res: Response) => {
+  try {
+    const branches = branchService.getAll();
 
-      return res.status(HTTP_STATUS.OK).json(branches);
-    } catch (_err) {
-      return res
-        .status(HTTP_STATUS.INTERNAL_SERVER_ERROR)
-        .json({ status: "error", message: "Failed to retrieve branches" });
-    }
-  },
+    return res.status(HTTP_STATUS.OK).json({
+      status: "success",
+      data: branches,
+    });
+  } catch (_err) {
+    return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
+      status: "error",
+      message: "Failed to retrieve branches",
+      data: [],
+    });
+  }
+},
+
+
 
   getById: (req: Request, res: Response) => {
     const id = Number(req.params.id);

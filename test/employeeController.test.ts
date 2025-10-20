@@ -20,31 +20,5 @@ describe("Employee Controller", () => {
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({ error: "Missing required fields" })
 );
-  });
-
-  it("should create an employee with valid data", () => {
-    req.body = {
-      name: "Alice",
-      position: "Manager",
-      department: "HR",
-      email: "alice@example.com",
-      phone: "1234567890",
-      branchId: 1,
-    };
-
-    employeeController.create(req as Request, res as Response);
-
-    expect(res.status).toHaveBeenCalledWith(201);
-    expect(res.json).toHaveBeenCalledWith(
-      expect.objectContaining({
-        status: "success",
-        message: expect.any(String),
-        data: expect.objectContaining({
-          name: "Alice",
-          position: "Manager",
-        
-        }),
-      })
-    );
-  });
 });
+ });

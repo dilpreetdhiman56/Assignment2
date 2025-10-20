@@ -33,11 +33,16 @@ describe("Branch API", () => {
       address: "123 Main St",
       phone: "123-456-7890",
     });
+
     const res = await request(app).get("/api/v1/branches");
+
     expect(res.status).toBe(200);
-    expect(Array.isArray(res.body)).toBe(true);
-    expect(res.body.length).toBe(1);
+    expect(res.body.status).toBe("success");
+    expect(Array.isArray(res.body.data)).toBe(true);
+    expect(res.body.data.length).toBe(1);
   });
+
+
 
   // GET BY ID
   it("should get branch by ID", async () => {
