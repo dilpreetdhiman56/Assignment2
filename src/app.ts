@@ -4,7 +4,8 @@ import employeeRoutes from "./api/v1/routes/employeeRoutes";
 import branchRoutes from "./api/v1/routes/branchRoutes";
 import { getHelmetConfig } from "../config/helmetConfig";
 import cors from "cors"
-import { getCorsOptions } from "config/corsConfig";
+import { getCorsOptions } from "../config/corsConfig";
+import setupSwagger from "../config/swagger";
 const app = express();
 
 // Apply basic Helmet security
@@ -19,7 +20,8 @@ app.use(morgan("combined"));
 app.get("/", (_req, res) => {
   res.send("Hello World!");
 });
-
+// Setup Swagger
+setupSwagger(app);
 // Routes
 //@ts-ignore
 app.get("/health", (req, res) => {
